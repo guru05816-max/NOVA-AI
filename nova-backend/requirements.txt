@@ -1,0 +1,7 @@
+Django>=5.2,<5.3
+djangorestframework>=3.15
+django-cors-headers>=4.4
+pypdf>=4.0,<6
+google-genai>=1.0,<4
+anthropic>=0.40,<1
+python-dotenv>=1.0,<2

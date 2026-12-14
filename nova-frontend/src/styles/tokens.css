@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Palette */
+  --bg: #0B0D14;
+  --bg-raise: #10131F;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --purple: #8B5CF6;
+  --purple-soft: #A78BFA;
+  --cyan: #22D3EE;
+  --cyan-soft: #67E8F9;
+  --pink: #F472B6;
+  --green: #34D399;
+  --amber: #FBBF24;
+  --red: #F87171;
+
+  --text: #F1F3F9;
+  --text-dim: #9AA3B5;
+  --text-faint: #6B7488;
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #8B5CF6 0%, #22D3EE 100%);
+  --grad-glow: radial-gradient(600px 300px at 20% 0%, rgba(139, 92, 246, 0.18), transparent 60%),
+                radial-gradient(500px 280px at 90% 10%, rgba(34, 211, 238, 0.12), transparent 60%);
+  --grad-text: linear-gradient(90deg, #A78BFA, #22D3EE);
+
+  /* Shape & motion */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-body: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, 'Nirmala UI', 'Latha', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', 'Noto Sans Tamil', 'Nirmala UI', sans-serif;
+}
+
+/* ===== Light theme ===== */
+[data-theme='light'] {
+  --bg: #F4F5FA;
+  --bg-raise: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --text: #14182B;
+  --text-dim: #5A6478;
+  --text-faint: #8A93A6;
+
+  --grad-glow: radial-gradient(600px 300px at 20% 0%, rgba(139, 92, 246, 0.08), transparent 60%),
+                radial-gradient(500px 280px at 90% 10%, rgba(34, 211, 238, 0.07), transparent 60%);
+  --shadow-card: 0 8px 30px rgba(20, 24, 43, 0.08);
+}
+[data-theme='light'] .sidebar,
+[data-theme='light'] .chat-sidebar {
+  background: rgba(255, 255, 255, 0.8);
+}
+[data-theme='light'] .mobile-bar {
+  background: rgba(244, 245, 250, 0.85);
+}
+[data-theme='light'] .msg.user .msg-content {
+  background: linear-gradient(135deg, #8B5CF6, #6D46DC);
+}
+[data-theme='light'] .markdown .md-pre {
+  background: rgba(15, 23, 42, 0.05);
+}
+[data-theme='light'] ::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.18); }
+[data-theme='light'] .auth-screen::before {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent 65%);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: var(--grad-glow);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; }
+button { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+::selection { background: rgba(139, 92, 246, 0.4); }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
