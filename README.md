@@ -189,8 +189,65 @@ favorites, dashboard stats isolation, and rate-limit logging.
 - **Dev auth is HTTP Basic** — fine locally; use HTTPS + token auth
   before any real deployment.
 
+## Deployment
+
+The project ships with configs for the two easiest free hosts:
+**Render** (Django API + static frontend) and **Vercel** (frontend only,
+API stays on Render or any host).
+
+### Backend → Render (Django + Gunicorn + WhiteNoise + PostgreSQL)
+
+1. Push the repo to GitHub.
+2. Render Dashboard → **New → Blueprint** → select the repo.
+   `render.yaml` creates three services: `nova-api` (web), `nova-db`
+   (Postgres), `nova-web` (static frontend).
+3. Fill in the `sync: false` env vars in the dashboard:
+   - `DJANGO_SECRET_KEY` — generate a long random string
+   - `GEMINI_API_KEY` — your Google AI Studio key
+   - `DJANGO_ALLOWED_HOSTS` — e.g. `nova-api.onrender.com`
+   - `CORS_ALLOWED_ORIGINS` — your frontend URL, e.g. `https://nova-web.onrender.com`
+   - `CSRF_TRUSTED_ORIGINS` — same as the CORS origin
+   - `VITE_API_BASE_URL` (on the static site) — `https://nova-api.onrender.com/api`
+4. Render runs `collectstatic`, serves statics via WhiteNoise, and
+   health-checks `/api/health/`. `DATABASE_URL` is injected automatically
+   from the Postgres service.
+
+Manual equivalent (any Linux host / Railway / Fly.io):
+
+```bash
+cd nova-backend
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2
+```
+
+### Frontend → Vercel (or Render static site)
+
+- **Vercel:** New Project → import repo → set **Root Directory** to
+  `nova-frontend` → add env var `VITE_API_BASE_URL=https://<your-api>/api`
+  → Deploy. `nova-frontend/vercel.json` handles the SPA rewrite.
+- **Render:** covered by `render.yaml` (`nova-web` static service).
+
+### Production env checklist
+
+| Variable | Where | Notes |
+|---|---|---|
+| `DJANGO_SECRET_KEY` | backend | required, random |
+| `DJANGO_DEBUG` | backend | `False` |
+| `DJANGO_ALLOWED_HOSTS` | backend | your API hostname(s) |
+| `CORS_ALLOWED_ORIGINS` | backend | your frontend URL(s) |
+| `CSRF_TRUSTED_ORIGINS` | backend | frontend origin (admin/forms) |
+| `DATABASE_URL` | backend | Postgres connection string |
+| `GEMINI_API_KEY` | backend | server-side only |
+| `VITE_API_BASE_URL` | frontend build | e.g. `https://nova-api.onrender.com/api` |
+
+With `DEBUG=False`, the backend enforces HTTPS redirects, secure
+cookies, HSTS, and nosniff headers automatically.
+
 ## Status
 
-Feature-complete for development. Before production: switch to a
-production WSGI server, PostgreSQL, HTTPS, token-based auth, and a
-real AI provider key. See `nova-backend/.env.example`.
+Feature-complete. Production path: Render blueprint (`render.yaml`) or
+manual Gunicorn + WhiteNoise + PostgreSQL; frontend via Vercel or the
+Render static service. Remaining hardening for a public launch: move
+auth from HTTP Basic to token/JWT auth.
