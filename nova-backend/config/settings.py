@@ -44,6 +44,11 @@ ALLOWED_HOSTS = [
     if h.strip()
 ]
 
+# Render injects the service's public hostname automatically — always trust it
+_render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
+if _render_host and _render_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_render_host)
+
 
 # Application definition
 
